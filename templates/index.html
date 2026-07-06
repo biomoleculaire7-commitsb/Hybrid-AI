@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hybrid AI Router</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span data-i18n="brandName">Hybrid Router</span>
+    </div>
+    <button id="langToggle" class="lang-toggle" type="button">العربية</button>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title">Hybrid AI routing agent</h1>
+    <p class="subtitle" data-i18n="subtitle">
+      Ask a coding question. Watch it get routed to the cheapest model that can actually handle it.
+    </p>
+  </section>
+
+  <section class="trace-panel">
+    <svg viewBox="0 0 640 180" class="trace-svg" aria-hidden="true">
+      <circle cx="40" cy="90" r="6" class="node-source"></circle>
+      <path id="path-local" class="trace-path" d="M 46 90 C 180 90, 220 40, 320 40 S 500 40, 560 40"></path>
+      <path id="path-remote" class="trace-path" d="M 46 90 C 180 90, 220 140, 320 140 S 500 140, 560 140"></path>
+      <g class="node-local">
+        <rect x="562" y="20" width="60" height="40" rx="6"></rect>
+        <text x="592" y="45" text-anchor="middle" class="node-label">CPU</text>
+      </g>
+      <g class="node-remote">
+        <rect x="562" y="120" width="60" height="40" rx="6"></rect>
+        <text x="592" y="145" text-anchor="middle" class="node-label">G4</text>
+      </g>
+      <circle id="travel-dot" r="5" class="travel-dot" cx="46" cy="90"></circle>
+    </svg>
+    <div class="trace-caption">
+      <span><span class="dot dot-local"></span><span data-i18n="localCaption">Local model — simple, cheap, fast</span></span>
+      <span><span class="dot dot-remote"></span><span data-i18n="remoteCaption">Gemma 4 (remote) — complex reasoning</span></span>
+    </div>
+  </section>
+
+  <section class="ask-panel">
+    <form id="askForm">
+      <textarea id="question" rows="3" data-i18n-placeholder="placeholder"
+        placeholder="e.g. Fix the missing semicolon in this function"></textarea>
+      <button type="submit" id="askBtn" data-i18n="askBtn">Ask</button>
+    </form>
+
+    <div id="routeBadge" class="route-badge hidden"></div>
+
+    <div id="answerCard" class="answer-card hidden">
+      <p class="answer-label" data-i18n="answerLabel">Answer</p>
+      <p id="answerText" class="answer-text"></p>
+      <p id="answerMeta" class="answer-meta"></p>
+    </div>
+  </section>
+
+  <section class="stats-panel">
+    <div class="stats-head">
+      <p class="stats-title" data-i18n="statsTitle">Session stats</p>
+      <button id="resetBtn" type="button" class="reset-btn" data-i18n="resetBtn">Reset</button>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label" data-i18n="statLocal">Local calls</p>
+        <p class="stat-value mono" id="statLocal">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label" data-i18n="statRemote">Remote calls</p>
+        <p class="stat-value mono" id="statRemote">0</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label" data-i18n="statCost">Actual cost</p>
+        <p class="stat-value mono" id="statCost">$0.0000</p>
+      </div>
+      <div class="stat-card highlight">
+        <p class="stat-label" data-i18n="statSavings">Savings vs all-remote</p>
+        <p class="stat-value mono" id="statSavings">0%</p>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row">
+        <span class="bar-tag" data-i18n="barBaseline">If everything went remote</span>
+        <div class="bar-track"><div id="barBaseline" class="bar-fill bar-remote"></div></div>
+        <span class="bar-num mono" id="barBaselineNum">$0.0000</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-tag" data-i18n="barActual">With the router</span>
+        <div class="bar-track"><div id="barActual" class="bar-fill bar-local"></div></div>
+        <span class="bar-num mono" id="barActualNum">$0.0000</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span data-i18n="footNote">Built for the AMD AI Developer Hackathon — Track 1</span>
+  </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

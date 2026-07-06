@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: hybrid-ai-router
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: FIREWORKS_API_KEY
+        sync: false
+      - key: FIREWORKS_MODEL
+        value: accounts/fireworks/models/gemma2-9b-it
